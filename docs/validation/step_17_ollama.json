@@ -1,0 +1,18 @@
+﻿{
+    "checked_utc":  "2026-12-18T08:39:42.7230548Z",
+    "ollama_version":  "0.40.24",
+    "model":  "qwen2.5:3b",
+    "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters":  "3.1B",
+    "quantization":  "Q4_K_M",
+    "context_requested":  2048,
+    "vram_bytes":  2081779875,
+    "completion":  "An order tracking number is a unique identifier used to monitor the status and location of an order throughout its delivery process.",
+    "proposal":  {
+                     "tool":  "lookup_order",
+                     "order_id":  "ORD-123"
+                 },
+    "restart_verified":  true,
+    "digest_preserved":  true,
+    "after_restart":  "An order tracking number is a unique identifier used to monitor the status and location of an order throughout its delivery process."
+}
