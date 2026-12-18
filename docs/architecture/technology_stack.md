@@ -15,7 +15,7 @@ Phase 01 · Step 04 · 18 December 2026
 | SQL text search | PostgreSQL tsvector and GIN | Support independent text searches and ingestion checks. Keep this ranking separate from the BM25 benchmark. |
 | Embeddings | Sentence Transformers, PyTorch, BAAI/bge-small-en-v1.5 | Encode passages and queries locally. Verify output width before creating vector(384). |
 | Vector search | pgvector cosine distance | Use exact search as a reference. Compare a cosine HNSW index with that reference on the same embeddings. |
-| Fusion and reranking | Python reciprocal rank fusion (RRF), cross-encoder/ms-marco-MiniLM-L-6-v2 | Merge by rank, break ties by stable ID, then score query–passage pairs. |
+| Fusion and reranking | Python reciprocal rank fusion (RRF), cross-encoder/ms-marco-MiniLM-L6-v2 | Merge by rank, break ties by stable ID, then score query–passage pairs. |
 | Generation | Ollama over HTTPX, initial candidate qwen2.5:3b | Run local inference with deadlines. Validate structured responses before acting. |
 | Agent and validation | Explicit Python routing, Pydantic v2, pydantic-settings | Validate configuration, citations and tool arguments. Limit orchestration to three steps. |
 | API and UI | FastAPI, Uvicorn, Streamlit | Keep authorization and business logic behind the API. Display citations, action previews, confirmations and outcomes in the UI. |
@@ -40,6 +40,6 @@ Phase 01 · Step 04 · 18 December 2026
 
 ## Technical references
 
-[pgvector search and indexing](https://github.com/pgvector/pgvector#querying) · [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5) · [Reranker model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2) · [Ollama model](https://ollama.com/library/qwen2.5:3b)
+[pgvector search and indexing](https://github.com/pgvector/pgvector#querying) · [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5) · [Reranker model card](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) · [Ollama model](https://ollama.com/library/qwen2.5:3b)
 
-This decision records the selected stack. Installation, compatibility, model quality and performance remain unverified.
+This decision records the selected stack. See the [hardware baseline](../benchmarks/hardware_benchmark.md) for measured components. Retrieval quality remains unverified.

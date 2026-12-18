@@ -12,6 +12,8 @@ from pydantic import (
 )
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.core.models import ENCODER, LLM, RERANKER
+
 Identifier = Annotated[str, StringConstraints(pattern=r"^[a-z_][a-z0-9_]{0,62}$")]
 ModelName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -37,9 +39,20 @@ class Settings(BaseSettings):
     ollama_base_url: Literal[
         "http://ollama:11434", "http://localhost:11434", "http://127.0.0.1:11434"
     ] = "http://ollama:11434"
-    model: ModelName = "qwen2.5:3b"
-    embedding_model: ModelName = "BAAI/bge-small-en-v1.5"
-    reranker_model: ModelName = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    model: ModelName = LLM
+    embedding_model: ModelName = ENCODER
+    reranker_model: ModelName = RERANKER
+    embedding_batch: int = Field(default=32, ge=1, le=32)
+    rerank_batch: int = Field(default=20, ge=1, le=30)
+    retrieval_candidates: int = Field(default=30, ge=1)
+    rerank_candidates: int = Field(default=20, ge=1)
+
+    @field_validator("reranker_model")
+    @classmethod
+    def canonical_name(cls, value: str) -> str:
+        # Accept the spelling in existing generated development environments.
+        return RERANKER if value == "cross-encoder/ms-marco-MiniLM-L-6-v2" else value
+
     timeout_seconds: float = Field(default=120, gt=0)
     db_connect_timeout_seconds: int = Field(default=10, gt=0)
     random_seed: int = Field(default=42, ge=0, le=2**32 - 1)

@@ -9,6 +9,8 @@ from app.core.config import Settings
 from app.schemas.ports import Settings as SettingsPort
 from scripts.init_env import initialize
 
+pytestmark = pytest.mark.unit
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -79,6 +81,8 @@ def test_redaction_and_dsn(local: Path, monkeypatch: pytest.MonkeyPatch) -> None
         ("DB_CONNECT_TIMEOUT_SECONDS", "121"),
         ("MODEL", " "),
         ("LOG_LEVEL", "VERBOSE"),
+        ("EMBEDDING_BATCH", "0"),
+        ("RERANK_BATCH", "31"),
         ("APP_ENV", "production"),
         ("USER_API_KEY", "short"),
     ],

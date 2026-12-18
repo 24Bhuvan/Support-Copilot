@@ -10,18 +10,13 @@ from huggingface_hub import snapshot_download
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from app.core.config import Settings
+from app.core.models import DIMENSIONS as EXPECTED_DIMENSION
+from app.core.models import REVISIONS as MODELS
 
-MODELS = {
-    "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
-    "cross-encoder/ms-marco-MiniLM-L6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
-}
-
-EXPECTED_DIMENSION = 384
 EXPECTED_INDEX = 1
 
 
-def main() -> None:
-    download = "--download" in sys.argv
+def verify(download: bool = False, save: bool = True) -> None:
 
     paths = [
         snapshot_download(
@@ -206,6 +201,8 @@ def main() -> None:
         "score_reconciliation": "PASS",
     }
 
+    if not save:
+        return
     output_path = Path("docs/validation/step_18_models.json")
 
     output_path.parent.mkdir(
@@ -223,4 +220,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    verify(download="--download" in sys.argv)
