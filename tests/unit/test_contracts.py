@@ -9,6 +9,8 @@ from app.schemas.api import Feedback, Ingest, QueryInput, QueryOutput
 from app.schemas.contracts import Chunk, Pending, Proposal, Vector
 from app.schemas.ports import Trace
 
+pytestmark = pytest.mark.unit
+
 sid = str(uuid4())
 aid = str(uuid4())
 decision = {"session_id": sid, "action_id": aid, "decision": "confirm"}
