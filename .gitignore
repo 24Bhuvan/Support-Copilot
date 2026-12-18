@@ -1,4 +1,158 @@
+# ============================================================
+# Environment Variables and Secrets
+# ============================================================
 
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ============================================================
+# Python Virtual Environments
+# ============================================================
+
+.venv/
+venv/
+env/
+ENV/
+
+# ============================================================
+# Python Caches and Compiled Files
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# ============================================================
+# Python Build and Distribution
+# ============================================================
+
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+*.whl
+
+# ============================================================
+# Test Coverage
+# ============================================================
+
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ============================================================
+# AI Models, Embeddings and Model Caches
+# ============================================================
+
+/models/
+/weights/
+/embeddings/
+.cache/
+.huggingface/
+.ollama/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.ckpt
+pytorch_model*.bin
+*.faiss
+
+# ============================================================
+# Datasets and Generated Data
+# ============================================================
+
+/data/raw/*
+/data/processed/*
+/data/holdout/*
+/data/synthetic/*
+
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/data/holdout/.gitkeep
+!/data/synthetic/.gitkeep
+
+# ============================================================
+# Database and Docker Persistent Storage
+# ============================================================
+
+/pgdata/
+/postgres_data/
+/volumes/
+/docker-data/
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================================
+# Runtime Logs
+# ============================================================
+
+logs/
+*.log
+*.log.*
+*.pid
+
+# ============================================================
+# Evaluation and Temporary Benchmark Outputs
+# ============================================================
+
+/eval/results/*
+!/eval/results/.gitkeep
+
+/benchmarks/tmp/
+/docs/benchmarks/tmp/
+/docs/benchmarks/*.tmp
+/docs/benchmarks/*.tmp.*
+
+# ============================================================
+# Temporary Files
+# ============================================================
+
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ============================================================
+# IDE and Editor Configuration
+# ============================================================
+
+.vscode/
+.idea/
+*.code-workspace
+*.iml
+
+# ============================================================
+# Jupyter Notebook Checkpoints
+# ============================================================
+
+.ipynb_checkpoints/
+
+# ============================================================
+# Operating System Files
+# ============================================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
