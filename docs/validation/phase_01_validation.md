@@ -53,11 +53,11 @@ Settings reject missing, reused and malformed credentials and redact representat
 | 21 | Benchmark | 183 successful observations in benchmarks/hardware_results.json | PASS | Offline filter | Match cached files | 183 passed |
 | 22 | Model settings | benchmarks/model_configuration.md | PASS | — | — | — |
 | 23 | Tests | 62 lightweight and 4 integration passed locally | PASS | Binding errors | Explicit partials | Strict checks passed |
-| 24 | CI | Awaiting remote run | PENDING | — | — | — |
+| 24 | CI | Run [50268140801](https://github.com/24Bhuvan/Support-Copilot/actions/runs/50268140801) on b7622f850783951409d607f42577ab898b7ae7f9 | PASS | — | — | — |
 | 25 | Reproduction | See clean_environment_reproduction.md | PASS | — | — | — |
 | 26 | Documentation | README 9c5be55, benchmark and validation reports | PASS | — | — | — |
-| 27 | Git sync | Awaiting publication | PENDING | — | — | — |
+| 27 | Git sync | Clean synchronized main at b7622f850783951409d607f42577ab898b7ae7f9 | PASS | — | — | — |
 
 ## Phase gate
 
-25/27 passed, 0 failed, 0 blocked, 2 pending. Completion 92.59%. **PENDING**. Awaiting verified remote evidence. No tag authorized until all checks pass.
+27/27 passed, 0 failed, 0 blocked, 0 pending. Completion 100.00%. **PASS**. The recorded gate covers the cited commit. Any later evidence-only commit requires its own remote check before tagging.
