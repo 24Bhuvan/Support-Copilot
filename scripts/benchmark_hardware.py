@@ -149,7 +149,7 @@ def models(data: Report) -> None:
         for model, rev in REVISIONS.items()
     ]
 
-    def embed(size: int, query: bool = False) -> Metrics:
+    def embed(encoder: SentenceTransformer, size: int, query: bool = False) -> Metrics:
         texts = [QUERY] if query else TEXTS
         start = perf_counter()
         vectors = np.asarray(
@@ -192,7 +192,11 @@ def models(data: Report) -> None:
     encoder = SentenceTransformer(encoder_path, device="cpu")
     data["encoder_load_s"] = perf_counter() - start
     measure(
-        data, "query", "cpu", dict(chars=len(QUERY), chunks=1), lambda: embed(1, True)
+        data,
+        "query",
+        "cpu",
+        dict(chars=len(QUERY), chunks=1),
+        partial(embed, encoder, 1, True),
     )
     for size in (1, 8, 16, 32):
         measure(
@@ -200,7 +204,7 @@ def models(data: Report) -> None:
             f"embed_{size}",
             "cpu",
             dict(batch=size, chunks=len(TEXTS), chars=list(map(len, TEXTS))),
-            partial(embed, size),
+            partial(embed, encoder, size),
         )
     del encoder
     start = perf_counter()
