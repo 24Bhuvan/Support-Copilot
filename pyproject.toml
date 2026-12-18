@@ -1,0 +1,27 @@
+[project]
+name = "support-copilot"
+version = "0.1.0.dev0"
+description = "Evaluated RAG support assistant with controlled tool calling"
+requires-python = "==3.11.18"
+
+dependencies = [
+    "pydantic>=2.14.4,<3",
+    "pydantic-settings>=2,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.27,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pgvector>=0.3,<1",
+    "psutil>=6,<9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.17,<1",
+    "mypy>=1.19,<3",
+    "typing-extensions>=4.15,<5",
+]
+
+[tool.uv]
+package = false
