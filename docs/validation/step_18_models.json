@@ -1,0 +1,43 @@
+{
+  "models": {
+    "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "cross-encoder/ms-marco-MiniLM-L6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  },
+  "device": "cpu",
+  "embedding_dimensions": 384,
+  "query": "How can I track my shipped order?",
+  "documents": [
+    "To reset your password, select Forgot Password on the login page.",
+    "Track your shipped order using the tracking link in the shipping email.",
+    "Change your profile picture in account settings."
+  ],
+  "expected_document_index": 1,
+  "cosine_similarity": [
+    0.4536702632904053,
+    0.8856874704360962,
+    0.4705450236797333
+  ],
+  "reranker_scores": [
+    -11.311846733093262,
+    9.04867172241211,
+    -11.301530838012695
+  ],
+  "pgvector_results": [
+    [
+      1,
+      0.8856874108314514
+    ],
+    [
+      2,
+      0.47054499738872413
+    ],
+    [
+      0,
+      0.4536701766449116
+    ]
+  ],
+  "embedding_validation": "PASS",
+  "reranking_validation": "PASS",
+  "database_validation": "PASS",
+  "score_reconciliation": "PASS"
+}
